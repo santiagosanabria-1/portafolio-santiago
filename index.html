@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Santiago Sanabria — Full Stack Developer</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursorFollower"></div>
+
+  <div class="noise-overlay"></div>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-logo">
+      <span class="logo-text">SS</span>
+      <div class="logo-line"></div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#about" class="nav-link"><span>01.</span> Sobre mí</a></li>
+      <li><a href="#projects" class="nav-link"><span>02.</span> Proyectos</a></li>
+      <li><a href="#skills" class="nav-link"><span>03.</span> Skills</a></li>
+      <li><a href="#contact" class="nav-link"><span>04.</span> Contacto</a></li>
+    </ul>
+    <a href="mailto:shagosanabria@gmail.com" class="nav-cta">
+      <span>Contrátame</span>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <ul class="mobile-nav-links">
+      <li><a href="#about"><span>01.</span> Sobre mí</a></li>
+      <li><a href="#projects"><span>02.</span> Proyectos</a></li>
+      <li><a href="#skills"><span>03.</span> Skills</a></li>
+      <li><a href="#contact"><span>04.</span> Contacto</a></li>
+    </ul>
+  </div>
+
+  <section class="hero" id="home">
+    <div class="hero-particles" id="particles"></div>
+    <div class="hero-gradient-orb orb-1"></div>
+    <div class="hero-gradient-orb orb-2"></div>
+    <div class="hero-gradient-orb orb-3"></div>
+    
+    <div class="hero-content">
+      <div class="hero-tag reveal-text">
+        <span class="pulse-dot"></span>
+        Disponible para proyectos
+      </div>
+      <h1 class="hero-title">
+        <span class="title-line reveal-text">Santiago</span>
+        <span class="title-line reveal-text"><span class="accent">Sanabria</span></span>
+        <span class="title-line reveal-text">Rubiano</span>
+      </h1>
+      <p class="hero-subtitle reveal-text">Desarrollador Full Stack orientado a producto: arquitectura backend, frontend de alto rendimiento y despliegues listos para negocio.</p>
+      <div class="hero-actions reveal-text">
+        <a href="#projects" class="btn-primary">
+          <span>Ver proyectos</span>
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 9h10M10 5l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#contact" class="btn-secondary">Contáctame</a>
+      </div>
+    </div>
+
+    <div class="hero-side">
+      <div class="hero-card tilt-card">
+        <div class="card-glow"></div>
+        <div class="hero-card-inner">
+          <div class="avatar-wrapper">
+            <div class="avatar-placeholder">SSR</div>
+            <div class="avatar-ring"></div>
+          </div>
+          <div class="hero-card-info">
+            <p class="card-name">Santiago Sanabria</p>
+            <p class="card-role">Full Stack Developer</p>
+            <div class="card-tags">
+              <span>React</span><span>Node.js</span><span>TypeScript</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <strong class="counter" data-target="4">0</strong>
+            <span>Años exp.</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <strong class="counter" data-target="18">0</strong>
+            <span>Proyectos</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <strong class="counter" data-target="100">0</strong>
+            <span>Dedicación %</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <div class="mouse">
+        <div class="wheel"></div>
+      </div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <section class="section about" id="about">
+    <div class="section-inner">
+      <div class="about-header">
+        <p class="section-label reveal-text"><span>//</span> Sobre mí</p>
+        <h2 class="section-title reveal-text">Código con propósito,<br/><em>diseño con visión.</em></h2>
+      </div>
+      
+      <div class="about-content">
+        <div class="about-text">
+          <p class="about-desc reveal-text">Soy Santiago, desarrollador web apasionado por crear interfaces que no solo funcionan bien, sino que se sienten bien. Me especializo en desarrollo front-end y back-end, con un ojo puesto siempre en la experiencia del usuario.</p>
+          <p class="about-desc reveal-text">Me motiva resolver problemas reales con tecnología limpia y elegante. Trabajo con rigurosidad, comunicación clara y un estándar alto en cada línea de código.</p>
+          <a href="mailto:shagosanabria@gmail.com" class="btn-primary reveal-text">
+            <span>Hablemos</span>
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 9h10M10 5l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        
+        <div class="about-features">
+          <div class="feature-card reveal-card" style="--delay: 0.1">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h4>Rápido y eficiente</h4>
+            <p>Entrego proyectos con calidad y en los tiempos acordados.</p>
+          </div>
+          <div class="feature-card reveal-card" style="--delay: 0.2">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/><path d="M12 6v6l4 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <h4>Orientado a resultados</h4>
+            <p>Cada proyecto tiene un objetivo. Me aseguro de cumplirlo.</p>
+          </div>
+          <div class="feature-card reveal-card" style="--delay: 0.3">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h4>Técnico y adaptable</h4>
+            <p>Aprendo rápido y me adapto a nuevas tecnologías y equipos.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section projects" id="projects">
+    <div class="section-inner">
+      <div class="section-header">
+        <p class="section-label reveal-text"><span>//</span> Proyectos</p>
+        <h2 class="section-title reveal-text">Proyectos Full Stack reales</h2>
+        <div class="section-line reveal-text"></div>
+      </div>
+
+      <div class="project-filters reveal-text" id="projectFilters"></div>
+      <div class="projects-grid" id="projectsGrid"></div>
+    </div>
+  </section>
+
+  <section class="section skills" id="skills">
+    <div class="section-inner">
+      <div class="section-header">
+        <p class="section-label reveal-text"><span>//</span> Habilidades</p>
+        <h2 class="section-title reveal-text">Stack tecnológico</h2>
+        <div class="section-line reveal-text"></div>
+      </div>
+
+      <div class="skills-container">
+        <div class="skills-category reveal-card" style="--delay: 0.1">
+          <div class="category-header">
+            <div class="category-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="2" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M7 7h6M7 10h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <h4>Front-End</h4>
+          </div>
+          <div class="skill-list">
+            <div class="skill-item" data-level="95">
+              <span>HTML5 / CSS3</span>
+              <div class="skill-bar"><div class="skill-fill"></div></div>
+              <span class="skill-percent">95%</span>
+            </div>
+            <div class="skill-item" data-level="88">
+              <span>JavaScript (ES6+)</span>
+              <div class="skill-bar"><div class="skill-fill"></div></div>
+              <span class="skill-percent">88%</span>
+            </div>
+            <div class="skill-item" data-level="82">
+              <span>React.js</span>
+              <div class="skill-bar"><div class="skill-fill"></div></div>
+              <span class="skill-percent">82%</span>
+            </div>
+            <div class="skill-item" data-level="70">
+              <span>Vue.js</span>
+              <div class="skill-bar"><div class="skill-fill"></div></div>
+              <span class="skill-percent">70%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="skills-category reveal-card" style="--delay: 0.2">
+          <div class="category-header">
+            <div class="category-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2v16M2 10h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="2" y="2" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.5"/></svg>
+            </div>
+            <h4>Back-End</h4>
+          </div>
+          <div class="skill-list">
+            <div class="skill-item" data-level="80">
+              <span>Node.js / Express</span>
+              <div class="skill-bar"><div class="skill-fill"></div></div>
+              <span class="skill-percent">80%</span>
+            </div>
+            <div class="skill-item" data-level="75">
+              <span>PHP</span>
+              <div class="skill-bar"><div class="skill-fill"></div></div>
+              <span class="skill-percent">75%</span>
+            </div>
+            <div class="skill-item" data-level="78">
+              <span>MySQL / MongoDB</span>
+              <div class="skill-bar"><div class="skill-fill"></div></div>
+              <span class="skill-percent">78%</span>
+            </div>
+            <div class="skill-item" data-level="85">
+              <span>REST APIs</span>
+              <div class="skill-bar"><div class="skill-fill"></div></div>
+              <span class="skill-percent">85%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="skills-category reveal-card" style="--delay: 0.3">
+          <div class="category-header">
+            <div class="category-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M10 6v4l3 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <h4>Herramientas</h4>
+          </div>
+          <div class="skill-list">
+            <div class="skill-item" data-level="90">
+              <span>Git / GitHub</span>
+              <div class="skill-bar"><div class="skill-fill"></div></div>
+              <span class="skill-percent">90%</span>
+            </div>
+            <div class="skill-item" data-level="72">
+              <span>Figma</span>
+              <div class="skill-bar"><div class="skill-fill"></div></div>
+              <span class="skill-percent">72%</span>
+            </div>
+            <div class="skill-item" data-level="60">
+              <span>Docker</span>
+              <div class="skill-bar"><div class="skill-fill"></div></div>
+              <span class="skill-percent">60%</span>
+            </div>
+            <div class="skill-item" data-level="85">
+              <span>WordPress</span>
+              <div class="skill-bar"><div class="skill-fill"></div></div>
+              <span class="skill-percent">85%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact">
+    <div class="section-inner contact-inner">
+      <div class="contact-text">
+        <p class="section-label reveal-text"><span>//</span> Contacto</p>
+        <h2 class="section-title reveal-text">¿Tienes un proyecto?<br/><em>Hablemos.</em></h2>
+        <p class="contact-desc reveal-text">Estoy disponible para proyectos freelance, colaboraciones o posiciones en equipos. No dudes en escribirme.</p>
+        
+        <div class="contact-links reveal-text">
+          <a href="mailto:shagosanabria@gmail.com" class="contact-link">
+            <div class="link-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="4" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M2 6l8 5 8-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+              <span class="link-label">Email</span>
+              <span class="link-value">shagosanabria@gmail.com</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <form class="contact-form reveal-card" id="contactForm">
+        <div class="form-group">
+          <label for="name">Nombre</label>
+          <input type="text" id="name" name="name" placeholder="Tu nombre" required />
+          <div class="input-line"></div>
+        </div>
+        <div class="form-group">
+          <label for="email">Correo</label>
+          <input type="email" id="email" name="email" placeholder="tu@correo.com" required />
+          <div class="input-line"></div>
+        </div>
+        <div class="form-group">
+          <label for="service">Servicio</label>
+          <select id="service" name="service" required>
+            <option value="">Selecciona un servicio</option>
+            <option value="ecommerce">E-commerce</option>
+            <option value="saas">SaaS / Dashboard</option>
+            <option value="booking">Reservas / Operaciones</option>
+            <option value="landing">Landing + Funnel</option>
+          </select>
+          <div class="input-line"></div>
+        </div>
+        <div class="form-group">
+          <label for="budget">Presupuesto (USD)</label>
+          <input type="number" id="budget" name="budget" min="500" step="100" placeholder="2500" required />
+          <div class="input-line"></div>
+        </div>
+        <div class="form-group">
+          <label for="message">Mensaje</label>
+          <textarea id="message" name="message" rows="5" placeholder="Cuéntame sobre tu proyecto..." required></textarea>
+          <div class="input-line"></div>
+        </div>
+        <button type="submit" class="btn-primary full-width">
+          <span>Enviar mensaje</span>
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9h12M11 5l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="form-status" id="formStatus"></p>
+      </form>
+    </div>
+  </section>
+
+  <div class="project-modal" id="projectModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-content">
+      <button class="modal-close" id="closeModal" aria-label="Cerrar">x</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <span class="footer-logo">Santiago Sanabria</span>
+        <span class="footer-copy">© 2026 · Todos los derechos reservados</span>
+      </div>
+      <a href="#home" class="back-to-top">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 16V4M6 8l4-4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

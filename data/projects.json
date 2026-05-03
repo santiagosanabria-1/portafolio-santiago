@@ -1,0 +1,104 @@
+[
+  {
+    "id": 1,
+    "featured": true,
+    "category": "E-commerce",
+    "title": "Northstar Commerce Suite",
+    "description": "Plataforma e-commerce B2C con catalogo de 15k SKUs, checkout optimizado y panel administrativo para operaciones, inventario y marketing.",
+    "longDescription": "Arquitectura completa de tienda online enfocada en conversion y operacion. Incluye modulo de promociones, carrito persistente, checkout de alta conversion, dashboards en tiempo real y automatizacion de campañas segmentadas.",
+    "timeline": "14 semanas",
+    "role": "Lead Full Stack Developer",
+    "stack": ["React", "Node.js", "PostgreSQL", "Redis", "Stripe", "Docker"],
+    "backend": [
+      "API REST modular con Express y validacion centralizada",
+      "Auth JWT con refresh tokens y permisos por rol",
+      "Sistema de ordenes idempotente para pagos",
+      "Webhooks de Stripe con cola de eventos"
+    ],
+    "frontend": [
+      "React + Vite con SSR parcial para SEO",
+      "Estado global para carrito, usuario y promos",
+      "Checkout de 3 pasos con guardado automatico",
+      "Lighthouse > 90 en pages criticas"
+    ],
+    "devops": [
+      "Docker Compose para ambientes locales",
+      "CI/CD con tests y despliegue en Render",
+      "Monitoreo de errores y logs estructurados",
+      "Backups diarios de base de datos"
+    ],
+    "results": [
+      "+31% de conversion en checkout",
+      "-42% de abandono del carrito",
+      "Tiempo de carga promedio: 1.8s"
+    ]
+  },
+  {
+    "id": 2,
+    "featured": false,
+    "category": "SaaS",
+    "title": "PulseOps Analytics Cloud",
+    "description": "SaaS de inteligencia operacional para empresas de servicios con dashboards multi-tenant, alertas automáticas y reportes exportables.",
+    "longDescription": "Producto SaaS orientado a equipos de operaciones y finanzas. Integracion de multiples fuentes de datos, reglas de alertas configurables y reportes listos para toma de decisiones ejecutivas.",
+    "timeline": "10 semanas",
+    "role": "Full Stack Developer",
+    "stack": ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "Chart.js", "BullMQ"],
+    "backend": [
+      "Arquitectura multi-tenant con aislamiento por workspace",
+      "Jobs en segundo plano para ETL y consolidacion",
+      "API de reportes con filtros avanzados",
+      "Rate limiting y auditoria por evento"
+    ],
+    "frontend": [
+      "Dashboard con widgets personalizables por usuario",
+      "Tablas con busqueda y filtros en cliente/servidor",
+      "Visualizaciones de tendencias y comparativos",
+      "Diseño responsive para equipos en campo"
+    ],
+    "devops": [
+      "Deploy en contenedores con Nginx",
+      "Entorno staging + produccion con variables seguras",
+      "Pruebas e2e para flujos criticos",
+      "Healthchecks y reinicios automatizados"
+    ],
+    "results": [
+      "-55% tiempo de preparacion de reportes",
+      "+22% eficiencia operativa interna",
+      "99.9% uptime en los primeros 4 meses"
+    ]
+  },
+  {
+    "id": 3,
+    "featured": false,
+    "category": "Reservas",
+    "title": "FlowBook Booking Engine",
+    "description": "Sistema de reservas para servicios premium con disponibilidad en tiempo real, reglas de negocio complejas y notificaciones omnicanal.",
+    "longDescription": "Motor de reservas para negocios con alta demanda y reglas operativas avanzadas. Incluye agenda inteligente, confirmaciones automáticas, panel interno para agentes y módulo de reportes de ocupacion.",
+    "timeline": "12 semanas",
+    "role": "Backend + Product Engineering",
+    "stack": ["Vue", "Node.js", "MongoDB", "Socket.IO", "Twilio", "AWS S3"],
+    "backend": [
+      "Motor de disponibilidad con reglas por sucursal",
+      "Bloqueos de horario para evitar doble reserva",
+      "Notificaciones por email y WhatsApp",
+      "API para integracion con CRM externo"
+    ],
+    "frontend": [
+      "Flujo de reserva en menos de 90 segundos",
+      "Calendario visual con slots dinamicos",
+      "Panel de operadores con cambios en vivo",
+      "UX optimizada para mobile"
+    ],
+    "devops": [
+      "Almacenamiento de adjuntos en S3",
+      "Rotacion de logs y trazabilidad",
+      "Estrategia de rollback documentada",
+      "Matriz de permisos por tipo de usuario"
+    ],
+    "results": [
+      "-63% reservas manuales",
+      "+40% ocupacion semanal",
+      "NPS de experiencia: 72"
+    ]
+  }
+]

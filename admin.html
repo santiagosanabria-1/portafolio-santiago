@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin — Santiago Sanabria</title>
+  <style>
+    :root {
+      --bg: #050505; --card: #111; --accent: #c9a84c; --text: #f5f5f5; --muted: #666; --border: rgba(255,255,255,0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); padding: 24px; }
+    h1 { font-family: 'Space Grotesk', sans-serif; font-size: 1.8rem; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); margin-bottom: 24px; font-size: 0.9rem; }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .stats { display: flex; gap: 16px; margin-bottom: 32px; }
+    .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; min-width: 160px; }
+    .stat-card h3 { font-size: 2rem; color: var(--accent); }
+    .stat-card p { font-size: 0.8rem; color: var(--muted); }
+    .filters { display: flex; gap: 8px; margin-bottom: 20px; }
+    .filter-btn { background: var(--card); border: 1px solid var(--border); color: var(--muted); padding: 8px 16px; border-radius: 999px; cursor: pointer; font-size: 0.8rem; }
+    .filter-btn.active { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    th { text-align: left; padding: 14px 16px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); border-bottom: 1px solid var(--border); }
+    td { padding: 14px 16px; font-size: 0.85rem; border-bottom: 1px solid var(--border); }
+    tr:last-child td { border-bottom: none; }
+    .status { padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 500; cursor: pointer; }
+    .status.new { background: rgba(201,168,76,0.15); color: var(--accent); }
+    .status.contacted { background: rgba(74,144,226,0.15); color: #4a90e2; }
+    .status.closed { background: rgba(125,220,154,0.15); color: #7ddc9a; }
+    .actions { display: flex; gap: 8px; }
+    .btn-action { background: none; border: 1px solid var(--border); color: var(--muted); padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 0.75rem; }
+    .btn-action:hover { border-color: var(--accent); color: var(--accent); }
+    .empty { text-align: center; padding: 48px; color: var(--muted); }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(6px); z-index: 100; align-items: center; justify-content: center; }
+    .modal.open { display: flex; }
+    .modal-content { background: #0c0c0c; border: 1px solid rgba(201,168,76,0.2); border-radius: 16px; padding: 28px; width: min(600px, 92vw); max-height: 80vh; overflow: auto; }
+    .modal-close { float: right; background: none; border: 1px solid var(--border); color: var(--muted); width: 32px; height: 32px; border-radius: 50%; cursor: pointer; }
+    .detail-row { margin-bottom: 12px; }
+    .detail-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    .detail-value { color: var(--text); margin-top: 2px; }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <h1>Santiago Sanabria — Leads</h1>
+      <p class="subtitle">Panel de administración de contactos</p>
+    </div>
+    <button class="btn-action" onclick="logout()">Cerrar sesión</button>
+  </div>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="filters" id="filters"></div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Fecha</th>
+        <th>Nombre</th>
+        <th>Email</th>
+        <th>Servicio</th>
+        <th>Presupuesto</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody id="leadsBody"></tbody>
+  </table>
+
+  <div class="modal" id="detailModal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeDetail()">x</button>
+      <div id="detailBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const API = window.location.origin;
+    let leads = [];
+    let currentFilter = 'all';
+
+    async function fetchLeads() {
+      try {
+        const res = await fetch(`${API}/api/admin/submissions`, {
+          headers: { 'Authorization': 'Basic ' + btoa(`${sessionStorage.getItem('adminUser')}:${sessionStorage.getItem('adminPass')}`) }
+        });
+        if (!res.ok) return logout();
+        leads = await res.json();
+        render();
+      } catch { logout(); }
+    }
+
+    function render() {
+      const filtered = currentFilter === 'all' ? leads : leads.filter(l => l.status === currentFilter);
+      const stats = {
+        total: leads.length,
+        new: leads.filter(l => l.status === 'new').length,
+        contacted: leads.filter(l => l.status === 'contacted').length,
+        closed: leads.filter(l => l.status === 'closed').length
+      };
+
+      document.getElementById('stats').innerHTML = `
+        <div class="stat-card"><h3>${stats.total}</h3><p>Total leads</p></div>
+        <div class="stat-card"><h3>${stats.new}</h3><p>Nuevos</p></div>
+        <div class="stat-card"><h3>${stats.contacted}</h3><p>Contactados</p></div>
+        <div class="stat-card"><h3>${stats.closed}</h3><p>Cerrados</p></div>
+      `;
+
+      document.getElementById('filters').innerHTML = ['all','new','contacted','closed'].map(f => `
+        <button class="filter-btn ${f === currentFilter ? 'active' : ''}" onclick="setFilter('${f}')">
+          ${f === 'all' ? 'Todos' : f}
+        </button>
+      `).join('');
+
+      document.getElementById('leadsBody').innerHTML = filtered.length === 0
+        ? '<tr><td colspan="7" class="empty">No hay leads en esta categoría</td></tr>'
+        : filtered.map(l => `
+          <tr>
+            <td>${new Date(l.createdAt).toLocaleDateString('es-CO')}</td>
+            <td>${l.name}</td>
+            <td><a href="mailto:${l.email}" style="color:var(--accent)">${l.email}</a></td>
+            <td>${l.service}</td>
+            <td>$${(l.budget || 0).toLocaleString()}</td>
+            <td><span class="status ${l.status || 'new'}" onclick="cycleStatus('${l.id}')">${l.status || 'new'}</span></td>
+            <td class="actions">
+              <button class="btn-action" onclick="showDetail('${l.id}')">Ver</button>
+              <button class="btn-action" onclick="replyLead('${l.email}')">Responder</button>
+            </td>
+          </tr>
+        `).join('');
+    }
+
+    function setFilter(f) { currentFilter = f; render(); }
+
+    async function cycleStatus(id) {
+      const lead = leads.find(l => l.id === id);
+      if (!lead) return;
+      const next = { new: 'contacted', contacted: 'closed', closed: 'new' };
+      const newStatus = next[lead.status || 'new'];
+      await fetch(`${API}/api/admin/submissions/${id}`, {
+        method: 'PATCH',
+        headers: {
+          'Authorization': 'Basic ' + btoa(`${sessionStorage.getItem('adminUser')}:${sessionStorage.getItem('adminPass')}`),
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ status: newStatus })
+      });
+      fetchLeads();
+    }
+
+    function showDetail(id) {
+      const lead = leads.find(l => l.id === id);
+      if (!lead) return;
+      document.getElementById('detailBody').innerHTML = `
+        <h2 style="font-family:var(--font-display);margin-bottom:16px;">${lead.name}</h2>
+        <div class="detail-row"><div class="detail-label">Email</div><div class="detail-value"><a href="mailto:${lead.email}" style="color:var(--accent)">${lead.email}</a></div></div>
+        <div class="detail-row"><div class="detail-label">Servicio</div><div class="detail-value">${lead.service}</div></div>
+        <div class="detail-row"><div class="detail-label">Presupuesto</div><div class="detail-value">$${(lead.budget || 0).toLocaleString()}</div></div>
+        <div class="detail-row"><div class="detail-label">Fecha</div><div class="detail-value">${new Date(lead.createdAt).toLocaleString('es-CO')}</div></div>
+        <div class="detail-row"><div class="detail-label">Mensaje</div><div class="detail-value" style="white-space:pre-wrap;line-height:1.6;">${lead.message}</div></div>
+      `;
+      document.getElementById('detailModal').classList.add('open');
+    }
+
+    function closeDetail() { document.getElementById('detailModal').classList.remove('open'); }
+    function replyLead(email) { window.location.href = `mailto:${email}?subject=Re: Tu consulta&body=Hola,%0A%0AGracias por contactarme.`; }
+
+    function logout() {
+      sessionStorage.clear();
+      const user = prompt('Usuario:') || 'admin';
+      const pass = prompt('Contraseña:') || 'santiago2026';
+      sessionStorage.setItem('adminUser', user);
+      sessionStorage.setItem('adminPass', pass);
+      fetchLeads();
+    }
+
+    if (!sessionStorage.getItem('adminUser')) logout();
+    else fetchLeads();
+    setInterval(fetchLeads, 30000);
+  </script>
+</body>
+</html>
